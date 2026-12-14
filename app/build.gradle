@@ -22,6 +22,13 @@ dependencies {
     runtimeOnly project(path: ':in-memory-binding')
     // comment above line and uncomment below line to change runtime dependency to mongo-binding
     // runtimeOnly project(path: 'mongo-binding')
+
+    testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.named("test") {
+    useJUnitPlatform()
 }
 
 application {
