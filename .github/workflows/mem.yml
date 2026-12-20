@@ -6,11 +6,13 @@ on:
       - main
     paths:
       - in-memory-binding/**
+      - .github/workflows/mem.yml
   pull_request:
     branches:
       - main
     paths:
       - in-memory-binding/**
+      - .github/workflows/mem.yml
 
 jobs:
   build:
@@ -22,7 +24,7 @@ jobs:
         uses: actions/setup-java@v6
         with:
           java-version: "25"
-          distribution: "adopt"
+          distribution: "temurin"
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
         working-directory: in-memory-binding
