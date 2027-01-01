@@ -27,8 +27,27 @@ dependencies {
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"
 }
 
+evaluationDependsOn(':api')
+evaluationDependsOn(':in-memory-binding')
+evaluationDependsOn(':mongo-binding')
+
+def apiJarTask = project(':api').tasks.named('jar')
+def inMemoryJarTask = project(':in-memory-binding').tasks.named('jar')
+def mongoJarTask = project(':mongo-binding').tasks.named('jar')
+def appJarTask = tasks.named('jar')
+def installDistTask = tasks.named('installDist')
+
 tasks.named("test") {
     useJUnitPlatform()
+    dependsOn(appJarTask, installDistTask, apiJarTask, inMemoryJarTask, mongoJarTask)
+    inputs.files(apiJarTask, appJarTask, inMemoryJarTask, mongoJarTask, installDistTask)
+    doFirst {
+        systemProperty "store.e2e.apiJar", apiJarTask.get().archiveFile.get().asFile.absolutePath
+        systemProperty "store.e2e.appJar", appJarTask.get().archiveFile.get().asFile.absolutePath
+        systemProperty "store.e2e.inMemoryJar", inMemoryJarTask.get().archiveFile.get().asFile.absolutePath
+        systemProperty "store.e2e.mongoJar", mongoJarTask.get().archiveFile.get().asFile.absolutePath
+        systemProperty "store.e2e.distLauncher", layout.buildDirectory.file("install/app/bin/app").get().asFile.absolutePath
+    }
 }
 
 application {
